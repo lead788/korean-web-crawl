@@ -1,0 +1,52 @@
+{
+  "name": "korean-web-crawl",
+  "version": "1.0.0",
+  "description": "robots.txt·sitemap 을 따라 URL 지도를 만들고, 사이트를 크롤하거나 최대 50개 URL 을 배치로 긁는 Node.js 라이브러리 | Map a site from robots.txt/sitemap, crawl it, or scrape up to 50 URLs in one batch.",
+  "keywords": [
+    "korean",
+    "korea",
+    "crawler",
+    "sitemap",
+    "site-map",
+    "batch-scrape",
+    "firecrawl",
+    "크롤링",
+    "사이트맵",
+    "배치수집",
+    "apick"
+  ],
+  "license": "MIT",
+  "author": "APICK (https://apick.app)",
+  "homepage": "https://apick.app/dev_guide/web_map?utm_source=npm&utm_medium=lib&utm_campaign=korean-web-crawl",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lead788/korean-web-crawl.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lead788/korean-web-crawl/issues"
+  },
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "sideEffects": false
+}
