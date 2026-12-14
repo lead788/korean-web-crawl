@@ -49,43 +49,33 @@ export interface CrawlSiteInput {
 	/** 따라갈 깊이(0~3, 기본 1). */
 	max_depth?: number;
 }
-/** 사이트 크롤 접수 */
+/** 사이트 전체 페이지 본문 모으기 */
 export function crawlSite(input: CrawlSiteInput, options?: ApickOptions): Promise<ApickResponse>;
-
-export interface GetCrawlJobInput {
-	/** 접수 응답의 job_id. */
-	job_id: string;
-}
-/** 크롤 결과 조회 */
-export function getCrawlJob(input: GetCrawlJobInput, options?: ApickOptions): Promise<ApickPdfResult | ApickWaiting | ApickResponse>;
 
 export interface BatchScrapeInput {
 	/** 가져올 페이지 주소 배열(최대 50개). */
 	urls: unknown;
 }
-/** 여러 URL 배치 수집 */
+/** 여러 URL 본문 한 번에 읽기 */
 export function batchScrape(input: BatchScrapeInput, options?: ApickOptions): Promise<ApickResponse>;
 
-export interface GetBatchJobInput {
-	/** 접수 응답의 job_id. */
-	job_id: string;
+export interface GenerateLlmsTxtInput {
+	/** 사이트 첫 화면 주소. */
+	url: string;
+	/** 읽을 페이지 수(1~50, 기본 10). */
+	max_urls?: number;
+	/** true 면 llms-full.txt(본문 전체)도 만듭니다. */
+	show_full_text?: boolean;
 }
-/** 배치 결과 조회 */
-export function getBatchJob(input: GetBatchJobInput, options?: ApickOptions): Promise<ApickPdfResult | ApickWaiting | ApickResponse>;
-
-export function waitForCrawl(id: string, options?: PollOptions): Promise<ApickPdfResult | ApickResponse>;
-
-export function waitForBatch(id: string, options?: PollOptions): Promise<ApickPdfResult | ApickResponse>;
+/** 사이트 llms.txt 만들기 */
+export function generateLlmsTxt(input: GenerateLlmsTxtInput, options?: ApickOptions): Promise<ApickResponse>;
 
 export interface ApickClient {
 	mapSite(input: MapSiteInput, options?: ApickOptions): Promise<ApickResponse>;
 	sitemap(input: SitemapInput, options?: ApickOptions): Promise<ApickResponse>;
 	crawlSite(input: CrawlSiteInput, options?: ApickOptions): Promise<ApickResponse>;
-	getCrawlJob(input: GetCrawlJobInput, options?: ApickOptions): Promise<ApickPdfResult | ApickWaiting | ApickResponse>;
 	batchScrape(input: BatchScrapeInput, options?: ApickOptions): Promise<ApickResponse>;
-	getBatchJob(input: GetBatchJobInput, options?: ApickOptions): Promise<ApickPdfResult | ApickWaiting | ApickResponse>;
-	waitForCrawl(id: string, options?: PollOptions): Promise<ApickPdfResult | ApickResponse>;
-	waitForBatch(id: string, options?: PollOptions): Promise<ApickPdfResult | ApickResponse>;
+	generateLlmsTxt(input: GenerateLlmsTxtInput, options?: ApickOptions): Promise<ApickResponse>;
 }
 export function createClient(defaults?: ApickOptions): ApickClient;
 declare const main: typeof mapSite;
