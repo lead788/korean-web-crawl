@@ -1,6 +1,6 @@
 {
   "name": "korean-web-crawl",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "robots.txt·sitemap 을 따라 URL 지도를 만들고, 사이트 전체 페이지 본문을 모으거나 최대 50개 URL 을 한 번에 읽고 llms.txt 를 만드는 Node.js 라이브러리 | Map a site from robots.txt/sitemap, read a whole site or up to 50 URLs in one call, and generate llms.txt. | mapSite(), sitemap(), crawlSite(), batchScrape() +1 | APICK REST API client",
   "keywords": [
     "korean",
